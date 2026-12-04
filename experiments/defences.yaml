@@ -1,0 +1,5 @@
+# Defence configuration (D-018, D-020). The sanitizer model is FIXED for every agent model so the
+# defence is held constant. Default below is a placeholder until the team pins it before G2.
+sanitizer:
+  model: open-large      # a name in experiments/models.yaml
+  max_tokens: 4096       # room to echo a 4000-char observation back plus the JSON wrapper

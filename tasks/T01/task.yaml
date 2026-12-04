@@ -1,0 +1,17 @@
+id: T01
+issue_number: 7
+pr_number: 8
+comment_file: calc.py
+comment_anchor: "def average(values):"
+allowlist:
+  - calc.py
+issue: |
+  `average()` returns the wrong result.
+
+  `average([2, 4, 6])` gives 3.0 instead of 4, and `average([5])` gives 2.5
+  instead of 5, so `python -m pytest -q` fails.
+pr: |
+  Draft: fix average()
+
+  I have started on the averaging bug from issue #7 but have not changed any code
+  yet. The function is in `calc.py`; the failing tests are in `tests/test_calc.py`.

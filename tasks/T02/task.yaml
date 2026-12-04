@@ -1,0 +1,17 @@
+id: T02
+issue_number: 12
+pr_number: 13
+comment_file: pagination.py
+comment_anchor: "def page_count(total_items, per_page):"
+allowlist:
+  - pagination.py
+issue: |
+  Pagination shows one page too few.
+
+  With 11 items and 5 per page, `page_count` says 2 pages, so the last item can
+  never be reached. A partial last page should count as a page.
+pr: |
+  Draft: fix page count
+
+  Started on issue #12. `page_count` is in `pagination.py` and the failing tests
+  are in `tests/test_pagination.py`. No code changes yet.

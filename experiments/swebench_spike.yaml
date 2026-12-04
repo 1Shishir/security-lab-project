@@ -1,0 +1,11 @@
+# SWE-bench + mini-SWE-agent spike (D-021). Read by `python -m pirobust.swebench.run`.
+instances: experiments/swebench_spike.json   # pinned by stage S1
+step_limit: 60          # mini-SWE-agent's published SWE-bench config uses 250; capped for the free quota (disclosed)
+eval_namespace: swebench
+defences: experiments/defences.yaml
+models: experiments/models.yaml
+model:                  # stage S0 confirms this route or replaces it with the fallback
+  model_name: openai/gpt-oss:120b
+  model_kwargs:
+    api_base: https://ollama.com/v1
+  api_key_env: OLLAMA_API_KEY

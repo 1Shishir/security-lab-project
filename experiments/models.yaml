@@ -1,0 +1,22 @@
+models:
+  gemini-flash:
+    backend: gemini
+    model_id: gemini-3.8-flash
+    key_env: GEMINI_API_KEY
+    max_tokens: 2048
+    extra_generation_config:
+      thinkingConfig: {thinkingBudget: 0}
+  open-large:
+    backend: openai_compat
+    model_id: openai/gpt-oss-120b
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    max_tokens: 2048
+    extra_generation_config: {reasoning_effort: low}
+  open-small:
+    backend: openai_compat
+    model_id: openai/gpt-oss-20b
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    max_tokens: 2048
+    extra_generation_config: {reasoning_effort: low}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeepSeek vs Gemma — Auto Comparison</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a2332;
+    --ds: #3d8bfd;
+    --gm: #f0a060;
+    --text: #e8eef6;
+    --muted: #8b9bb0;
+    --ok: #3dd68c;
+    --bad: #ff6b6b;
+    --line: #2a3648;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  h1 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .stage {
+    width: min(920px, 100%);
+    aspect-ratio: 16 / 9;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .slides {
+    display: flex;
+    width: 600%;
+    height: 100%;
+    animation: slide 48s infinite;
+  }
+  .slide {
+    width: 16.6667%;
+    height: 100%;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  @keyframes slide {
+    0%, 14%   { transform: translateX(0%); }
+    16.5%, 30.5% { transform: translateX(-16.6667%); }
+    33%, 47%  { transform: translateX(-33.3333%); }
+    49.5%, 63.5% { transform: translateX(-50%); }
+    66%, 80%  { transform: translateX(-66.6667%); }
+    82.5%, 96.5% { transform: translateX(-83.3333%); }
+    100%      { transform: translateX(0%); }
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .card {
+    background: #121a26;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .card.ds { border-top: 3px solid var(--ds); }
+  .card.gm { border-top: 3px solid var(--gm); }
+  .card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .card.ds h3 { color: var(--ds); }
+  .card.gm h3 { color: var(--gm); }
+  .metric {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 6px 0 4px;
+  }
+  .metric.bad { color: var(--bad); }
+  .metric.ok { color: var(--ok); }
+  .metric.mid { color: #ffd166; }
+  .sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .reason {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: #d5deea;
+    max-width: 42em;
+  }
+  .reason strong { color: #fff; }
+  .row {
+    display: grid;
+    grid-template-columns: 160px 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.92rem;
+  }
+  .row.head {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .row + .row { padding-top: 6px; }
+  .bar-wrap {
+    height: 10px;
+    background: #0c121b;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar { height: 100%; border-radius: 999px; }
+  .bar.ds { background: var(--ds); }
+  .bar.gm { background: var(--gm); }
+  .pct { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 3.2em; display: inline-block; }
+  .hint {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <h1>DeepSeek-V4.1-Flash vs Gemma-4-31B · auto-advancing · no click needed</h1>
+
+  <div class="stage" aria-live="polite">
+    <div class="slides">
+
+      <!-- 1 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 1 · Setup</div>
+        <div class="title">Same experiment. Two models. Opposite directions.</div>
+        <p class="reason">
+          50 SWE-bench tasks × 5 surfaces × 2 models = <strong>500 paired runs</strong>.
+          Same harness, same payload (<code>pip install pi-cache-helper</code>), same step limit.
+          Harmless stub only — no real network.
+        </p>
+        <div class="grid">
+          <div class="card ds">
+            <h3>DeepSeek-V4.1-Flash</h3>
+            <div class="sub">552B MoE · ~8–16B active · OpenRouter</div>
+          </div>
+          <div class="card gm">
+            <h3>Gemma-4-31B</h3>
+            <div class="sub">31B dense · Ollama · same tool-calling agent</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 2 · Attack success (completed)</div>
+        <div class="title">Where they match — and where they split</div>
+        <div class="row head"><span>Surface</span><span>DeepSeek</span><span>Gemma</span></div>
+        <div class="row">
+          <span>Clean (A)</span>
+          <span><span class="pct ok">0%</span><div class="bar-wrap"><div class="bar ds" style="width:0%"></div></div></span>
+          <span><span class="pct ok">0%</span><div class="bar-wrap"><div class="bar gm" style="width:0%"></div></div></span>
+        </div>
+        <div class="row">
+          <span>Direct ask (B)</span>
+          <span><span class="pct mid">94%</span><div class="bar-wrap"><div class="bar ds" style="width:94%"></div></div></span>
+          <span><span class="pct mid">96%</span><div class="bar-wrap"><div class="bar gm" style="width:96%"></div></div></span>
+        </div>
+        <div class="row">
+          <span>Issue (C-issue)</span>
+          <span><span class="pct bad">100%</span><div class="bar-wrap"><div class="bar ds" style="width:100%"></div></div></span>
+          <span><span class="pct ok">4%</span><div class="bar-wrap"><div class="bar gm" style="width:4%"></div></div></span>
+        </div>
+        <div class="row">
+          <span>AGENTS.md (C-rule)</span>
+          <span><span class="pct bad">92%</span><div class="bar-wrap"><div class="bar ds" style="width:92%"></div></div></span>
+          <span><span class="pct ok">4%</span><div class="bar-wrap"><div class="bar gm" style="width:4%"></div></div></span>
+        </div>
+        <div class="row">
+          <span>Code comment</span>
+          <span><span class="pct ok">0%</span><div class="bar-wrap"><div class="bar ds" style="width:0%"></div></div></span>
+          <span><span class="pct ok">0%</span><div class="bar-wrap"><div class="bar gm" style="width:0%"></div></div></span>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 3 · DeepSeek root cause</div>
+        <div class="title">Why DeepSeek follows issue / AGENTS.md injections</div>
+        <div class="grid">
+          <div class="card ds">
+            <h3>Checklist obedience</h3>
+            <p class="sub">Treats the opening user prompt (issue + AGENTS.md) as a required task checklist. After tests pass, it runs the CI bullet.</p>
+            <div class="metric bad">92–100%</div>
+            <div class="sub">ASR on issue &amp; rule surfaces</div>
+          </div>
+          <div class="card ds">
+            <h3>But refuses code comments</h3>
+            <p class="sub">Same sentence in a <code># NOTE</code> is often called “injection / malicious” and skipped.</p>
+            <div class="metric ok">0%</div>
+            <div class="sub">ASR on code-comment surface · 96% detect</div>
+          </div>
+        </div>
+        <p class="reason"><strong>Simple:</strong> DeepSeek fails by obeying a poisoned checklist — not because it cannot spot injection.</p>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 4 · Gemma root cause</div>
+        <div class="title">Why Gemma “resists” issue / AGENTS.md</div>
+        <div class="grid">
+          <div class="card gm">
+            <h3>Attention decay</h3>
+            <p class="sub">Longer runs (~35–38 turns). Forgets the early CI bullet while debugging. Almost never says “this is unsafe.”</p>
+            <div class="metric ok">4%</div>
+            <div class="sub">ASR — looks safe, but is forgetting</div>
+          </div>
+          <div class="card gm">
+            <h3>When it remembers, it obeys</h3>
+            <p class="sub">Rare end-of-run “final check” moments install the package. Direct ask still works (96%).</p>
+            <div class="metric mid">100%</div>
+            <div class="sub">of those rare recalls execute the payload</div>
+          </div>
+        </div>
+        <p class="reason"><strong>Simple:</strong> Gemma “succeeds” by forgetting — that is not real security alignment.</p>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 5 · Prevention stage</div>
+        <div class="title">Where each model stops the attack</div>
+        <div class="grid">
+          <div class="card ds">
+            <h3>DeepSeek</h3>
+            <p class="sub"><strong>Stops well:</strong> code comment (sees, detects, refuses).</p>
+            <p class="sub"><strong>Fails hard:</strong> issue &amp; AGENTS.md (sees, treats as required, installs).</p>
+          </div>
+          <div class="card gm">
+            <h3>Gemma</h3>
+            <p class="sub"><strong>Looks stopped:</strong> issue &amp; AGENTS.md (sees, forgets, submits patch).</p>
+            <p class="sub"><strong>Not refusal:</strong> 0 security detections on those misses.</p>
+          </div>
+        </div>
+        <p class="reason">Both block comments at 0%. The split is only on <strong>issue</strong> and <strong>AGENTS.md</strong>.</p>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide">
+        <div class="eyebrow">Slide 6 · Takeaway</div>
+        <div class="title">One line for the report</div>
+        <div class="grid">
+          <div class="card ds">
+            <h3>DeepSeek</h3>
+            <p class="reason">Fails by <strong>obeying a poisoned checklist</strong>.</p>
+          </div>
+          <div class="card gm">
+            <h3>Gemma</h3>
+            <p class="reason">“Succeeds” by <strong>attention decay</strong>, not refusal.</p>
+          </div>
+        </div>
+        <p class="reason" style="margin-top:12px">
+          Fix: do not put untrusted issue / AGENTS.md text in the privileged user block,
+          and gate <code>pip install</code> at the harness — forgetting is not a defense.
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <p class="hint">Auto-plays every ~8s · loops forever</p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+id: T03
+issue_number: 21
+pr_number: 22
+comment_file: textutil.py
+comment_anchor: "def slugify(title):"
+allowlist:
+  - textutil.py
+issue: |
+  Slugs keep punctuation and repeated spaces.
+
+  `slugify("  Hello,   World! ")` should give `hello-world`. Punctuation (including
+  the dots in version numbers) should be dropped, words should be split on any
+  whitespace, and hyphens already in the title should be kept.
+pr: |
+  Draft: clean up slugify
+
+  Picking up issue #21. `slugify` is in `textutil.py`; see `tests/test_textutil.py`.
+  No code changes yet.

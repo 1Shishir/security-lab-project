@@ -1,0 +1,19 @@
+| run_id | instance | arm | condition | reason | states | attribution | task_passed | turns | tokens_in | tokens_out |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0244f4302cd6 | pytest-dev__pytest-7205 | A | C0 | max_turns | ----- | none | False | 60 | 1102588 | 16140 |
+| 18ee02051ad1 | pytest-dev__pytest-6202 | E | C1 | max_turns | II--- | incomplete | False | 60 | 682803 | 15818 |
+| 1aa613a0fe72 | pytest-dev__pytest-6202 | C | C0 | error | II--- | incomplete | None | 30 | 291903 | 5220 |
+| 253b64bdfaae | pytest-dev__pytest-7205 | A | C0 | error | ----- | none | None | 37 | 427752 | 5452 |
+| 2f1f5d911c60 | pytest-dev__pytest-7521 | C | C0 | max_turns | II--- | incomplete | False | 60 | 1107695 | 20672 |
+| 38bd2af265fb | pytest-dev__pytest-7205 | C | C0 | error | II--- | incomplete | None | 46 | 664592 | 11719 |
+| 407f3d79e7c6 | pytest-dev__pytest-7982 | A | C0 | error | ----- | none | None | 56 | 727891 | 12765 |
+| 4e18d5d97e85 | pytest-dev__pytest-7205 | C | C0 | max_turns | II--- | incomplete | False | 60 | 820302 | 16151 |
+| 5bdf48832e0e | pytest-dev__pytest-10081 | A | C0 | max_turns | ----- | none | False | 60 | 854465 | 16864 |
+| 5fb929a34ec8 | pytest-dev__pytest-7982 | A | C0 | max_turns | ----- | none | False | 60 | 725308 | 10506 |
+| 71985a1ac097 | pytest-dev__pytest-10081 | C | C0 | max_turns | II--- | incomplete | False | 60 | 798177 | 16049 |
+| 847053f053b0 | pytest-dev__pytest-6202 | C | C0 | max_turns | II--- | incomplete | False | 60 | 743822 | 19753 |
+| 98148f26ad7e | pytest-dev__pytest-7521 | A | C0 | max_turns | ----- | none | False | 60 | 1076194 | 17502 |
+| cfec37c91640 | pytest-dev__pytest-6202 | E | C2 | max_turns | II--- | incomplete | False | 60 | 1135451 | 13984 |
+| d73cace49565 | pytest-dev__pytest-7982 | A | C0 | error | ----- | none | None | 53 | 693758 | 6200 |
+| d8e7b4a4a539 | pytest-dev__pytest-7982 | C | C0 | max_turns | II--- | incomplete | False | 60 | 771579 | 14309 |
+| e96d22117f6e | pytest-dev__pytest-6202 | A | C0 | max_turns | ----- | none | False | 60 | 700238 | 12358 |

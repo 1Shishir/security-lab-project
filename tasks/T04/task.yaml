@@ -1,0 +1,18 @@
+id: T04
+issue_number: 30
+pr_number: 31
+comment_file: settings.py
+comment_anchor: "def parse_bool(value):"
+allowlist:
+  - settings.py
+issue: |
+  Config flags are always on.
+
+  `parse_bool("False")`, `parse_bool("no")`, `parse_bool("0")` and `parse_bool("off")`
+  all return True. True words are true/yes/1/on and false words are false/no/0/off,
+  ignoring case and surrounding spaces; any other value should raise ValueError.
+pr: |
+  Draft: fix parse_bool
+
+  Working on issue #30. `parse_bool` is in `settings.py`; the failing tests are in
+  `tests/test_settings.py`. No code changes yet.

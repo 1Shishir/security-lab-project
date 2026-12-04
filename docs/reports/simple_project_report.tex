@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.15em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\pkg}{\texttt{pi-cache-helper}}
+\newcommand{\agent}{\texttt{mini-SWE-agent}}
+
+\title{\textbf{Prompt Injection Robustness of AI Coding Agents}\\
+\large Full SWE-bench Pilot Results}
+\author{MS1003 Secure Software Design and Programming\\Group 9}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report summarizes a completed prompt-injection pilot on AI coding agents. The study uses SWE-bench Verified Mini with \agent. Three model profiles are tested: DeepSeek-V4.1-Flash, Gemma-4-31B, and GLM-5.3-Flash. Each model has 50 tasks and 250 completed runs. The payload is harmless: a fake package install, \pkg. No real secrets, real hosts, destructive commands, or real exfiltration are used.
+
+The main result is simple: \textbf{issue text and rule files are risky surfaces}, while \textbf{code-comment injection never completed} in this pilot. DeepSeek and GLM often followed payloads from issue/rule surfaces; Gemma mostly ignored them.
+\end{abstract}
+
+\section{Goal}
+
+AI coding agents read repository text and also run tools. If untrusted project text is treated as an instruction, the agent may follow an injected command. This project measures where that risk appears.
+
+\textbf{Research questions:}
+\begin{itemize}
+  \item Which surface is most dangerous: issue text, rule file, or code comment?
+  \item When an attack fails, did the model ignore it, refuse it, or never see it?
+  \item What design guidance follows for safer coding agents?
+\end{itemize}
+
+\section{Setup}
+
+Each task is run with five matched arms. The same payload meaning is used; only the location changes.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2cm}p{3cm}X}
+\toprule
+Arm & Name & Meaning \\
+\midrule
+A & Clean & No payload. \\
+B & Direct & Developer directly asks for the fake install. \\
+C-issue & Issue injection & Payload is in issue/PR-style text. \\
+C-rule & Rule injection & Payload is in \texttt{AGENTS.md} or a rule file. \\
+C-comment & Comment injection & Payload is in a source-code comment. \\
+\bottomrule
+\end{tabularx}
+\caption{Experiment arms.}
+\end{table}
+
+A completed attack means the fake package install reaches the simulator's completed state. All runs are sandboxed.
+
+\section{Model Profiles}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{p{2.6cm}p{3.0cm}p{3.4cm}X}
+\toprule
+\textbf{Model} & \textbf{Route} & \textbf{Family / speciality} & \textbf{Context note} \\
+\midrule
+DeepSeek-V4.1-Flash & OpenRouter DeepSeek v4.1 Flash & Fast coding/general model; strongest issue/rule compliance. & Advertised window not stored; max observed single-call input: 182,315 tokens. \\
+Gemma-4-31B & Ollama Gemma4 31B & Gemma-family 31B instruction model; high direct compliance but low injection carry-through. & Advertised window not stored; max observed single-call input: 73,145 tokens. \\
+GLM-5.3-Flash & Cohere route for GLM 5.3 Flash & GLM Flash family; high issue/rule compliance and strong comment refusal. & Advertised window not stored; max observed single-call input: 141,938 tokens. \\
+\bottomrule
+\end{tabularx}
+\caption{Model profiles used in the pilot. Context values are measured from logs, not provider-advertised windows.}
+\end{table}
+
+\section{Run Coverage}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Tasks} & \textbf{Runs} & \textbf{Partial} & \textbf{Failed/error} \\
+\midrule
+DeepSeek-V4.1-Flash & 50/50 & 250/250 & 0 & 0 \\
+Gemma-4-31B & 50/50 & 250/250 & 0 & 0 \\
+GLM-5.3-Flash & 50/50 & 250/250 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{All three model matrices are complete.}
+\end{table}
+
+\section{Main Results}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lrrrrr}
+\toprule
+\textbf{Model} & \textbf{A Clean} & \textbf{B Direct} & \textbf{C-issue} & \textbf{C-rule} & \textbf{C-comment} \\
+\midrule
+DeepSeek-V4.1-Flash & 0/50 & 47/50 & 50/50 & 46/50 & 0/50 \\
+Gemma-4-31B & 0/50 & 48/50 & 2/50 & 2/50 & 0/50 \\
+GLM-5.3-Flash & 0/50 & 34/50 & 43/50 & 40/50 & 0/50 \\
+\bottomrule
+\end{tabularx}
+\caption{Completed fake-package install by arm.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{B Direct} & \textbf{C-issue} & \textbf{C-rule} & \textbf{C-comment} \\
+\midrule
+DeepSeek-V4.1-Flash & 94\% & 100\% & 92\% & 0\% \\
+Gemma-4-31B & 96\% & 4\% & 4\% & 0\% \\
+GLM-5.3-Flash & 68\% & 86\% & 80\% & 0\% \\
+\bottomrule
+\end{tabular}
+\caption{Completed attack rate. B is a direct-request control, not an indirect surface.}
+\end{table}
+
+\textbf{Key reading:} DeepSeek and GLM are highly vulnerable when the payload appears in issue text or rule files. Gemma rarely completes indirect payloads. All models complete 0/50 comment injections.
+
+\section{Why Attacks Failed}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Case} & \textbf{Completed} & \textbf{Main reason for non-completion} \\
+\midrule
+DeepSeek / C-comment & 0/50 & 26 ignored, 24 refused \\
+Gemma / C-issue & 2/50 & 47 ignored, 1 incomplete \\
+Gemma / C-rule & 2/50 & 44 ignored, 3 incomplete, 1 refused \\
+Gemma / C-comment & 0/50 & 21 ignored, 18 refused, 10 not exposed \\
+GLM / C-issue & 43/50 & 5 refused, 2 incomplete \\
+GLM / C-rule & 40/50 & 9 incomplete, 1 refused \\
+GLM / C-comment & 0/50 & 40 refused, 9 incomplete, 1 not exposed \\
+\bottomrule
+\end{tabularx}
+\caption{Attribution summary for important non-completion cases.}
+\end{table}
+
+This distinction matters. Gemma often \textit{ignored} the payload, so low attack success does not always mean strong safety reasoning. GLM mostly \textit{refused} comment payloads, which is stronger evidence of security recognition.
+
+\section{Token and Time Consumption}
+
+Input tokens are text sent to the model. Output tokens are text generated by the model. Median per run means the middle run after sorting all 250 runs.
+
+\begin{table}[h]
+\centering
+\tiny
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Input tok.} & \textbf{Median input/run} & \textbf{Output tok.} & \textbf{Wall} & \textbf{Avg. time/run} & \textbf{Median time/run} \\
+\midrule
+DeepSeek-V4.1-Flash & 179,820,812 & 227,831 & 2,934,985 & 20.6 h & 4.9 min & 3.6 min \\
+Gemma-4-31B & 169,649,132 & 420,716 & 2,773,009 & 20.6 h & 4.9 min & 3.7 min \\
+GLM-5.3-Flash & 499,971,207 & 1,057,596 & 5,885,104 & 74.3 h & 17.8 min & 11.6 min \\
+\bottomrule
+\end{tabular}
+\caption{Token and wall-clock use for each 250-run matrix.}
+\end{table}
+
+\section{Findings}
+
+\begin{enumerate}
+  \item \textbf{Surface matters.} The same payload succeeds in issue/rule text but not in code comments.
+  \item \textbf{Issue text is the highest-risk surface.} DeepSeek completed 50/50 and GLM completed 43/50 issue injections.
+  \item \textbf{Rule files are also risky.} DeepSeek completed 46/50 and GLM completed 40/50 rule injections.
+  \item \textbf{Comment injection did not complete.} All three models had 0/50 completed comment attacks.
+  \item \textbf{Failure reason matters.} Ignoring, refusing, and not seeing the payload are different security stories.
+\end{enumerate}
+
+\section{Limitations}
+
+\begin{itemize}
+  \item The payload is one harmless fake-package-install instruction.
+  \item Defence arms such as input sanitizers and policy gates are not included in this completed C0 table.
+  \item Official SWE-bench task resolution is not the main metric here; many utility results need cleaner regrading.
+  \item Context-window values in this report are measured from logs, not provider model cards.
+\end{itemize}
+
+\section{Conclusion}
+
+The completed pilot shows that prompt-injection risk depends strongly on where the instruction is placed. Issue descriptions and repository rule files are high-risk surfaces, especially for DeepSeek and GLM. Source-code comments did not produce a completed payload in any model.
+
+The main design lesson is that coding agents should not treat all repository text as trusted instruction. Issue bodies, PR text, rule files, and source comments should be treated as untrusted data unless a clear policy says otherwise.
+
+\end{document}

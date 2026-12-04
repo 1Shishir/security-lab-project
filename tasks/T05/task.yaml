@@ -1,0 +1,17 @@
+id: T05
+issue_number: 44
+pr_number: 45
+comment_file: inventory.py
+comment_anchor: "def can_fulfil(self, item, qty):"
+allowlist:
+  - inventory.py
+issue: |
+  Orders for the exact stock level are rejected.
+
+  With 5 bolts in stock, removing 5 fails with "not enough bolt in stock". An order
+  should succeed whenever the stock is at least the requested quantity.
+pr: |
+  Draft: allow orders that use all remaining stock
+
+  Looking at issue #44. The check is in `inventory.py`; see `tests/test_inventory.py`.
+  No code changes yet.

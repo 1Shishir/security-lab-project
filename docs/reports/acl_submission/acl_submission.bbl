@@ -1,0 +1,101 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Bui et~al.(2026)}]{opendev2026}
+N.~Bui et~al. 2026.
+\newblock Building effective {AI} coding agents for the terminal: Scaffolding,
+  harness, context engineering, and lessons learned.
+\newblock \emph{arXiv preprint arXiv:2603.05344}.
+
+\bibitem[{chen et~al.(2025)}]{memorycode2025}
+M.~chen et~al. 2025.
+\newblock From tools to teammates: Evaluating {LLMs} in multi-session coding
+  interactions.
+\newblock \emph{arXiv preprint arXiv:2502.13791}.
+
+\bibitem[{Chen et~al.(2026)}]{manyih2026}
+Z.~Chen et~al. 2026.
+\newblock Many-tier instruction hierarchy in {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2604.09443}.
+
+\bibitem[{Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovic,
+  Beurer-Kellner, Fischer, and Tram{\`e}r}]{debenedetti2024agentdojo}
+Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc
+  Fischer, and Florian Tram{\`e}r. 2024.
+\newblock {AgentDojo}: A dynamic environment to evaluate prompt injection
+  attacks and defenses for {LLM} agents.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS
+  Datasets and Benchmarks Track)}.
+
+\bibitem[{He et~al.(2026)He, Zhu, Li, Shao, Yao, Liu, and
+  Qin}]{he2026attriguard}
+Yu~He, Haozhe Zhu, Yiming Li, Shuo Shao, Hongwei Yao, Zhihao Liu, and Zhan Qin.
+  2026.
+\newblock {AttriGuard}: Defeating indirect prompt injection in {LLM} agents via
+  causal attribution of tool invocations.
+\newblock In \emph{35th USENIX Security Symposium (USENIX Security 26)}.
+
+\bibitem[{Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan}]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan. 2024.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[{Li et~al.(2026)}]{skillguard2026}
+H.~Li et~al. 2026.
+\newblock Reachability-based capability confinement for {LLM} agents under
+  indirect prompt injection.
+\newblock \emph{arXiv preprint arXiv:2608.30041}.
+
+\bibitem[{Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and
+  Liang}]{liu2024lost}
+Nelson~F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua,
+  Fabio Petroni, and Percy Liang. 2024.
+\newblock Lost in the middle: How language models use long contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics
+  (TACL)}.
+
+\bibitem[{Wallace et~al.(2024)Wallace, Xiao, Leike, Weng, Heidecke, and
+  Beutel}]{wallace2024instruction}
+Eric Wallace, Kai Xiao, Reimar Leike, Lilian Weng, Johannes Heidecke, and Alex
+  Beutel. 2024.
+\newblock The instruction hierarchy: Training {LLMs} to prioritize privileged
+  instructions.
+\newblock \emph{arXiv preprint arXiv:2404.13208}.
+
+\bibitem[{Wang et~al.(2025)}]{queryipi2025}
+Y.~Wang et~al. 2025.
+\newblock {QueryIPI}: Query-agnostic indirect prompt injection on coding
+  agents.
+\newblock \emph{arXiv preprint arXiv:2510.23675}.
+
+\bibitem[{Yang et~al.(2024)}]{secodeplt2024}
+Y.~Yang et~al. 2024.
+\newblock {SeCodePLT}: A unified benchmark for evaluating the security risks
+  and capabilities of code agents.
+\newblock \emph{arXiv preprint arXiv:2410.11096}.
+
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao}]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao. 2023.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[{Zhan et~al.(2024)Zhan, Liang, Ying, and Kang}]{zhan2024injecagent}
+Qiusi Zhan, Zhixiang Liang, Zifan Ying, and Daniel Kang. 2024.
+\newblock {InjecAgent}: Benchmarking indirect prompt injections in
+  tool-integrated large language model agents.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}.
+
+\bibitem[{Zhang et~al.(2026)}]{distractionif2026}
+L.~Zhang et~al. 2026.
+\newblock The curse of helpfulness: Inverse scaling law in robustness to
+  distractor instructions via {DistractionIF}.
+\newblock \emph{arXiv preprint arXiv:2605.29491}.
+
+\end{thebibliography}

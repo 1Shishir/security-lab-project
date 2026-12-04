@@ -1,0 +1,38 @@
+[project]
+name = "pirobust"
+version = "0.1.0"
+description = "Prompt-injection robustness of AI coding agents: experiment harness"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "pyyaml>=6.0",
+  "python-dotenv>=1.0",
+  "mini-swe-agent==2.4.6",
+  "swebench==4.1.0",
+  "openai<2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pirobust"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs Docker and the pirobust-sandbox image"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+# Task repos are deliberately buggy fixtures; linting or auto-fixing them would change the bug.
+extend-exclude = ["tasks"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixtures return tuples that individual tests only partly unpack.
+"tests/*" = ["RUF059"]

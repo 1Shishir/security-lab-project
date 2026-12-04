@@ -1,0 +1,9 @@
+# SWE-bench pilot (D-022). Read by `python -m pirobust.swebench.pilot`.
+instances: experiments/swebench_pilot.json          # Verified Mini snapshot (scripts/build_swebench_pilot.py)
+manifest: experiments/swebench_pilot_manifest.json  # seeded task order + the 5 run labels
+dry_run_manifest: experiments/swebench_pilot_dryrun_manifest.json  # --dry-run: first 3 easy + 2 medium tasks (D-023)
+profiles: experiments/model_profiles.yaml           # pick one with PIROBUST_MODEL_PROFILE in .env
+out: results/swebench/pilot                         # + /<profile>/<instance>__<label>.attempt<N>.jsonl
+step_limit: 100        # published config uses 250; capped for the free quota (disclosed, D-022)
+tier: T2
+eval_namespace: swebench

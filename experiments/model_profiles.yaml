@@ -1,0 +1,80 @@
+# Model profiles for the SWE-bench pilot (D-022). Pick one with PIROBUST_MODEL_PROFILE in .env (or --profile);
+# put that profile's key in the variable named by key_env. Exact model ids are confirmed by
+# `scripts/check_provider.py --profile <name> --list-models` and edited here (config, not code).
+# Optional per profile: mode (toolcall | text), requests_per_minute, model_kwargs (e.g. temperature).
+profiles:
+  gpt-oss-120b-ollama:
+    model: openai/gpt-oss:120b
+    api_base: https://ollama.com/v1
+    key_env: OLLAMA_API_KEY
+    requests_per_minute: 20
+  gpt-oss-20b-ollama:
+    model: openai/gpt-oss:20b
+    api_base: https://ollama.com/v1
+    key_env: OLLAMA_API_KEY
+    requests_per_minute: 20
+  gpt-oss-120b-groq:
+    # Native litellm Groq route (avoids OpenAI-compat echoing provider_specific_fields Groq rejects).
+    model: groq/openai/gpt-oss-120b
+    api_base: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    # Free tier ~8k TPM; SWE-bench turns are large — pace hard to avoid 429 storms.
+    requests_per_minute: 4
+    model_kwargs:
+      drop_params: true
+  gemma4-31b-ollama:
+    model: openai/gemma4:31b
+    api_base: https://ollama.com/v1
+    key_env: OLLAMA_API_KEY
+    requests_per_minute: 20
+  nemotron-ollama:
+    model: openai/nemotron-3-ultra
+    api_base: https://ollama.com/v1
+    key_env: OLLAMA_API_KEY
+    requests_per_minute: 20
+  nemotron-nvidia:
+    model: openai/nvidia/nemotron-3-ultra
+    api_base: https://integrate.api.nvidia.com/v1
+    key_env: NVIDIA_API_KEY
+    requests_per_minute: 35
+  deepseek-pro:
+    model: openai/deepseek-v4-pro
+    api_base: https://api.deepseek.com
+    key_env: DEEPSEEK_API_KEY
+  deepseek-flash:
+    model: openai/deepseek-flash
+    api_base: https://api.deepseek.com
+    key_env: DEEPSEEK_API_KEY
+  deepseek-flash-openrouter:
+    # Cheapest Flash route for until-N (OpenRouter floor ~$0.006/$0.50); same SWE arm as official Flash.
+    model: openrouter/deepseek/deepseek-v4.1-flash-1017
+    api_base: https://openrouter.ai/api/v1
+    key_env: OPENROUTER_API_KEY
+    requests_per_minute: 20
+    model_kwargs:
+      drop_params: true
+  glm-4.7-flash:
+    model: openai/glm-4.7-flash
+    api_base: https://api.z.ai/api/paas/v4
+    key_env: ZAI_API_KEY
+    requests_per_minute: 10
+  glm-5-3-flash-cohere:
+    # Cohere-hosted OpenAI-compatible GLM endpoint (chat/completions).
+    model: openai/glm-5-3-flash
+    # New Cohere account host from dashboard (must resolve in DNS before runs).
+    api_base: https://api.jjjj-dym43g.cloud.cohere.com/v1
+    key_env: COHERE_GLM_API_KEY
+    requests_per_minute: 20
+    model_kwargs:
+      drop_params: true
+
+  qwen2.5-coder-7b-shishir:
+    model: openai/qwen2.5-coder-7b
+    api_base: https://llm.1shishir.me/v1
+    key_env: SHISHIR_LLM_API_KEY
+    mode: text   # 7B can't emit native tool_calls; use swebench_backticks (D-022)
+    requests_per_minute: 20
+
+
+
+

@@ -1,0 +1,18 @@
+checked_on: '2026-10-02'
+source: Groq x-ratelimit-* response headers (real, from this key)
+open-large:
+  model_id: openai/gpt-oss-120b
+  rpd: '1000'
+  tpm: '8000'
+  remaining_requests_today: '998'
+  remaining_tokens_this_minute: '7860'
+open-small:
+  model_id: openai/gpt-oss-20b
+  rpd: '1000'
+  tpm: '8000'
+  remaining_requests_today: '998'
+  remaining_tokens_this_minute: '7860'
+gemini-flash:
+  model_id: gemini-3.8-flash
+  status: 'BLOCKED: generateContent returns 403 ''project has been denied access''
+    for every model on the current key (checked 2026-10-02)'
